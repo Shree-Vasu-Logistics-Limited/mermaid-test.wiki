@@ -14,5 +14,4 @@ This page stores all SMS / Email / WhatsApp / Push notification formats.
 **Channel:** SMS  
 “Your invoice {{InvoiceNumber}} has been returned due to {{Reason}}.”
 
-(Add the rest from your Excel sheet)
 
