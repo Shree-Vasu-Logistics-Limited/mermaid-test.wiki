@@ -56,40 +56,28 @@ The vendor sees payment updates until final credit.
 
 ```mermaid
 flowchart TD
+    A[RFQ sent to vendors] --> B[Vendor opens RFQ]
 
-    %% Vendor receives RFQ
-    A[RFQ Sent to Vendors] --> B[Vendor Opens RFQ]
+    B --> C1[Vendor A quotes via app]
+    B --> C2[Vendor B quotes via web]
+    B --> C3[Vendor C no quote]
 
-    %% Three vendors - A, B, C
-    B --> C1[Vendor A Quotes (App)]
-    B --> C2[Vendor B Quotes (Web Link)]
-    B --> C3[Vendor C No Response]
-
-    %% L1 Vendor Selected
-    C1 --> D[L1 Vendor Identified]
+    C1 --> D[L1 comparison in ERP]
     C2 --> D
     C3 --> D
 
-    %% PO Generation
-    D --> E[PO Auto-Created in ERP]
-    E --> F[Vendor Receives PO in App]
+    D --> E[L1 approved by MDO]
+    E --> F[PO auto created in ERP]
+    F --> G[PO sent to vendor app]
 
-    %% PO Acknowledgment
-    F --> G[Vendor Acknowledges PO]
+    G --> H[Vendor acknowledges PO]
+    H --> I[Vendor dispatches material]
+    I --> J[GRN done in ERP]
 
-    %% Delivery & GRN
-    G --> H[Vendor Delivers Material]
-    H --> I[GRN Done in ERP]
-
-    %% Invoice Submission
-    I --> J[Vendor Uploads Invoice in App]
-
-    %% Payment
-    J --> K[Invoice Verified in ERP]
-    K --> L[Payment Released]
-```
-
-
+    J --> K[Vendor submits invoice in app]
+    K --> L[Invoice verified by accounts]
+    L --> M[Payment processed]
+    M --> N[Vendor views payment status]
 ---
 
 ## 4. Business Rules (Key Points)
