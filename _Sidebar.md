@@ -1,6 +1,7 @@
-## 📦 Vendor App
+## Vendor App
+- [[Vendor App – Overview]]
+- [[Vendor App – BRD (Business Requirement Document)]]
 
-- [[Vendor App – Overview|vendor-app-overview]]
 
 ## 🧩 ERP Procurement
 
