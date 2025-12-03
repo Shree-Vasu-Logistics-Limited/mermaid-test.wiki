@@ -7,8 +7,8 @@
 - [[Vendor App – Overview]]
 - [[Vendor App – BRD (Business Requirement Document)]]
 - [[Vendor App – FRD (Functional Requirement Document)]]
-- [[Main Modules]]
-- [[Simple Flow]]
+- [[Vendor App – Main Modules]]
+- [[Vendor APP – Simple Flow]]
 
 ---
 
