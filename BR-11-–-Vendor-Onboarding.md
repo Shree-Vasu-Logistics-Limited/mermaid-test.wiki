@@ -1,3 +1,6 @@
+
+## A. High-Level Onboarding Flow (Visual)
+
 ```mermaid
 flowchart TD
 
