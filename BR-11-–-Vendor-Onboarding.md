@@ -37,6 +37,7 @@ P --> Q[Vendor Code Sync]
 
 Q --> R[Activation Notification]
 R --> S[Login Activated]
+```
 
 
 
@@ -58,4 +59,30 @@ R --> S[Login Activated]
 | **12. Resubmission Loop** | Fix issues | Re-submit | Updated request | Limited |
 | **13. Vendor Code Issued** | — | ERP generates vendor code | Vendor Code sent | Full Access |
 | **14. Activation** | Login using Vendor Code | Permission popup | Full Access granted | Full Access |
+
+
+## D. UX Screen Flow (For Developers / UI-UX Team)
+
+```mermaid
+flowchart LR
+    Start((Signup)) --> Mobile[Mobile Number Entry]
+    Mobile --> OTP[OTP Verification]
+    OTP --> LimitedDashboard[Limited Access Dashboard]
+
+    LimitedDashboard --> Basic[Basic Details Screen]
+    Basic --> PAN[PAN Upload Screen]
+    PAN --> GST[GST Upload Screen]
+    GST --> KYC[Additional KYC Upload Screen]
+    KYC --> Bank[Bank Details Screen]
+    Bank --> Category[Service Category Selection]
+
+    Category --> Review[Review & Final Submit Screen]
+    Review --> ERPCheck[ERP Verification Screen]
+
+    ERPCheck -->|Approved| VCode[Vendor Code Activation Screen]
+    ERPCheck -->|Rejected| Corrections[Correction & Resubmission Screen]
+
+    VCode --> Permissions[Permissions Request Screen]
+    Permissions --> FullDashboard[Full Vendor Dashboard]
+
 
