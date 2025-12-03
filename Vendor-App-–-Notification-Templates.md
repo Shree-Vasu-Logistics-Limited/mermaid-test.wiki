@@ -96,3 +96,10 @@
 | Support Ticket Updated | HS-02 | Email / Push | Info | Ticket Update | Ticket {{Ticket_No}} updated: {{Status}}. | Ticket_No, Status | Vendor | Updates | — |
 | Ticket Resolved | HS-03 | Email | Info | Ticket Resolved | Ticket {{Ticket_No}} resolved. | Ticket_No | Vendor | Resolution | — |
 
+### Generic In-App Notifications (BR-08)
+
+| Event | ID | Channel | Type | Subject | Message | Variables | Sent To | Trigger | Remarks |
+|--------|-------|---------|------|----------|----------|-----------|----------|----------|----------|
+| New Announcement | NC-01 | In-App | Info | Announcement | {{Message}} | Message | Vendor | Admin Push | — |
+| App Update Required | NC-02 | Push | Warning | Update App | A new version of the app is available. | — | Vendor | Version check | — |
+| Reminder: Pending Tasks | NC-03 | In-App | Action | Pending Tasks | You have pending tasks to complete. | Count | Vendor | Daily scan | — |
