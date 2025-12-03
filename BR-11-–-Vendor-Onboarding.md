@@ -10,7 +10,6 @@ designed for Management, Operations, and Developers:
 These visuals appear before the detailed FRD section.
 
 
-```mermaid
 flowchart TD
 
 A[Signup Link / App Signup] --> B[Enter Mobile Number]
