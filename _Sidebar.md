@@ -16,6 +16,7 @@
 - [[ERP Overview]]
 - [[ERP Procurement – BRD]]
 - [[ERP Procurement – FRD]]
+- [[ERP Procurement – Simple Flow]]
 
 ---
 
