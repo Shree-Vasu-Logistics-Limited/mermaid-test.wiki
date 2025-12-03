@@ -83,4 +83,12 @@ flowchart TD
 
 ## 4. Business Rules (Key Points)
 
-<!-- Paste the business rules summary here -->
+flowchart TD
+    A([Start]) --> B{Decision}
+    B -->|Yes| C[/Input/]
+    B -->|No| D[[Subroutine]]
+    C --> E{{Manual Operation}}
+    E --> F[(Database)]
+    F --> G((Connector))
+    G --> H([End])
+
