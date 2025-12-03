@@ -1,3 +1,4 @@
+```mermaid
 flowchart TD
 
 A[Signup Link / App Signup] --> B[Enter Mobile Number]
