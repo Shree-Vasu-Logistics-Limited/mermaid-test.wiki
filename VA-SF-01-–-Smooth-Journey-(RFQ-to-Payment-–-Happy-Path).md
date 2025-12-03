@@ -83,6 +83,7 @@ flowchart TD
 
 ## 4. Business Rules (Key Points)
 
+```mermaid
 flowchart TD
     A([Start]) --> B{Decision}
     B -->|Yes| C[/Input/]
@@ -91,4 +92,5 @@ flowchart TD
     E --> F[(Database)]
     F --> G((Connector))
     G --> H([End])
+```
 
