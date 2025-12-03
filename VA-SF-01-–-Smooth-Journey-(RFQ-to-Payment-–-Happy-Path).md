@@ -55,6 +55,7 @@ The vendor sees payment updates until final credit.
 
 
 ```mermaid
+
 flowchart TD
 
 %% RFQ Stage
