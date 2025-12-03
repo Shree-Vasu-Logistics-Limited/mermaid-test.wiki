@@ -5,9 +5,9 @@
 
 ## Vendor App
 - [[Vendor App – Overview]]
+- [[Vendor App – Main Modules]]
 - [[Vendor App – BRD (Business Requirement Document)]]
 - [[Vendor App – FRD (Functional Requirement Document)]]
-- [[Vendor App – Main Modules]]
 - [[Vendor APP – Simple Flow]]
 
 ---
@@ -20,5 +20,5 @@
 ---
 
 ## Supporting Docs
-- [[Notification Templates]]
-- [[Option Masters]]
+- [[Vendor App – Notification Templates]]
+- [[Vendor App – Option Masters]]
