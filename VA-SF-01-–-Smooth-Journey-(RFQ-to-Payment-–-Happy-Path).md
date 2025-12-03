@@ -85,46 +85,32 @@ flowchart TD
 
 ```mermaid
 flowchart TD
+    A([RFQ sent to vendors]) --> B[/Vendor opens RFQ/]
 
-    %% --- START ---
-    A([RFQ Sent to Vendors]) --> B[/Vendor Opens RFQ/]
+    B --> C[Vendor submits quote]
+    C --> D{Vendor becomes L1?}
 
-    %% --- VENDOR QUOTES ---
-    B --> C[Vendor Submits Quote (App/Web)]
-    C --> D{Is Vendor L1?}
+    D -->|Yes| E([L1 vendor selected])
+    D -->|No| Z([End – vendor not selected])
 
-    %% --- L1 SELECTED ---
-    D -->|Yes| E([Vendor Identified as L1])
-    D -->|No| Z([End - Vendor Not Selected])
+    E --> F[[ERP generates PO]]
+    F --> G[/Vendor receives PO/]
 
-    %% --- PO GENERATION ---
-    E --> F[[ERP Auto-Generates PO]]
-    F --> G[/Vendor Receives PO/]
-
-    %% --- PO ACKNOWLEDGEMENT ---
-    G --> H{PO Acknowledged?}
-    H -->|Yes| I([Order Confirmed])
+    G --> H{PO acknowledged?}
+    H -->|Yes| I([Order confirmed])
     H -->|No| G
 
-    %% --- GRN PROCESS ---
-    I --> J[[Material Delivered]]
-    J --> K[/Department Performs GRN/]
-    K --> L[(GRN Recorded in ERP)]
+    I --> J[[Material delivered]]
+    J --> K[/GRN performed/]
+    K --> L[(GRN recorded in ERP)]
 
-    %% --- INVOICE SUBMISSION ---
-    L --> M[/Vendor Uploads Invoice/]
-    M --> N[[ERP Auto-Validates Invoice]]
+    L --> M[/Vendor uploads invoice/]
+    M --> N[[ERP validates invoice]]
+    N --> O([Invoice approved])
 
-    %% --- ACCOUNTS PROCESS ---
-    N --> O([Accounts Approves Invoice])
-    O --> P[[Invoice Posted to Accounts Ledger]]
-
-    %% --- PAYMENT ---
-    P --> Q((Payment Released))
-    Q --> R[/Vendor Receives Payment Notification/]
-
-    %% --- END ---
-    R --> S([End – Smooth Journey Completed])
-
+    O --> P[[Posted to accounts ledger]]
+    P --> Q((Payment released))
+    Q --> R[/Vendor sees payment status/]
+    R --> S([End – smooth journey])
 ```
 
