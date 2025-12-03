@@ -91,6 +91,8 @@ N --> O[Finance Processes Payment]
 O --> P[Vendor Views Payment Status]
 P --> Q[Journey Complete]
 
+```
+
 
 ---
 
