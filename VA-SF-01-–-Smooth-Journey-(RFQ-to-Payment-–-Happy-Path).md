@@ -78,6 +78,7 @@ flowchart TD
     K --> L[Invoice verified by accounts]
     L --> M[Payment processed]
     M --> N[Vendor views payment status]
+```
 ---
 
 ## 4. Business Rules (Key Points)
