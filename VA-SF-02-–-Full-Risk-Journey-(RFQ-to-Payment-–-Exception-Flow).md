@@ -1,3 +1,17 @@
+
+This diagram covers:
+
+- Vendor not opening RFQ  
+- Vendor opening late (after reminders)  
+- Incomplete/invalid quotes → rejection → resubmission  
+- L1 not approved → negotiation / re-RFQ  
+- PO not acknowledged → reminders → possible cancellation  
+- GRN mistakes → disputes → corrections  
+- Wrong / incomplete invoice → rejection → resubmission  
+- Payment delay → vendor query → finance investigation → final payment  
+
+
+
 ```mermaid
 flowchart TD
     A([RFQ sent to vendors]) --> B{Vendor opens RFQ?}
