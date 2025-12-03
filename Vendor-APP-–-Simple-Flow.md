@@ -19,5 +19,4 @@ We will document multiple scenarios as separate pages:
 
 ---
 
-> To create each page, click the link once it appears in red (if not created yet),
-> then paste the corresponding content on that new page.
+
