@@ -55,42 +55,38 @@ The vendor sees payment updates until final credit.
 
 
 ```mermaid
-
 flowchart TD
 
-%% RFQ Stage
-A[ERP: RFQ Created] --> B[RFQ Sent to 3 Vendors]
-B --> C1[Vendor A (App) Quotes]
-B --> C2[Vendor B (Web Link) Quotes]
-B --> C3[Vendor C No Response]
+    %% Vendor receives RFQ
+    A[RFQ Sent to Vendors] --> B[Vendor Opens RFQ]
 
-%% L1 Selection
-C1 --> D[L1 Comparison in ERP]
-C2 --> D
-D --> E[L1 Selected by MDO]
-E --> F[Procurement Approves L1]
+    %% Three vendors - A, B, C
+    B --> C1[Vendor A Quotes (App)]
+    B --> C2[Vendor B Quotes (Web Link)]
+    B --> C3[Vendor C No Response]
 
-%% PO Stage
-F --> G[ERP Auto-Generates PO]
-G --> H[PO Pushed to Vendor App]
+    %% L1 Vendor Selected
+    C1 --> D[L1 Vendor Identified]
+    C2 --> D
+    C3 --> D
 
-%% Acknowledgement & Dispatch
-H --> I[Vendor A Acknowledges PO]
-I --> J[Vendor Dispatches Material]
+    %% PO Generation
+    D --> E[PO Auto-Created in ERP]
+    E --> F[Vendor Receives PO in App]
 
-%% GRN Stage
-J --> K[Branch: Material Received]
-K --> L[ERP: GRN Created]
+    %% PO Acknowledgment
+    F --> G[Vendor Acknowledges PO]
 
-%% Invoice Stage
-L --> M[Vendor Submits Invoice in App]
-M --> N[Accounts Verifies Invoice]
+    %% Delivery & GRN
+    G --> H[Vendor Delivers Material]
+    H --> I[GRN Done in ERP]
 
-%% Payment Stage
-N --> O[Finance Processes Payment]
-O --> P[Vendor Views Payment Status]
-P --> Q[Journey Complete]
+    %% Invoice Submission
+    I --> J[Vendor Uploads Invoice in App]
 
+    %% Payment
+    J --> K[Invoice Verified in ERP]
+    K --> L[Payment Released]
 ```
 
 
