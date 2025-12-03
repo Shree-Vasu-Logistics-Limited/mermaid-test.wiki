@@ -8,6 +8,8 @@ designed for Management, Operations, and Developers:
 3. UX Screen Flow (Developer/UI View)
 
 These visuals appear before the detailed FRD section.
+
+
 ```mermaid
 flowchart TD
 
