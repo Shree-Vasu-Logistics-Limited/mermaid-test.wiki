@@ -85,12 +85,46 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    A([Start]) --> B{Decision}
-    B -->|Yes| C[/Input/]
-    B -->|No| D[[Subroutine]]
-    C --> E{{Manual Operation}}
-    E --> F[(Database)]
-    F --> G((Connector))
-    G --> H([End])
+
+    %% --- START ---
+    A([RFQ Sent to Vendors]) --> B[/Vendor Opens RFQ/]
+
+    %% --- VENDOR QUOTES ---
+    B --> C[Vendor Submits Quote (App/Web)]
+    C --> D{Is Vendor L1?}
+
+    %% --- L1 SELECTED ---
+    D -->|Yes| E([Vendor Identified as L1])
+    D -->|No| Z([End - Vendor Not Selected])
+
+    %% --- PO GENERATION ---
+    E --> F[[ERP Auto-Generates PO]]
+    F --> G[/Vendor Receives PO/]
+
+    %% --- PO ACKNOWLEDGEMENT ---
+    G --> H{PO Acknowledged?}
+    H -->|Yes| I([Order Confirmed])
+    H -->|No| G
+
+    %% --- GRN PROCESS ---
+    I --> J[[Material Delivered]]
+    J --> K[/Department Performs GRN/]
+    K --> L[(GRN Recorded in ERP)]
+
+    %% --- INVOICE SUBMISSION ---
+    L --> M[/Vendor Uploads Invoice/]
+    M --> N[[ERP Auto-Validates Invoice]]
+
+    %% --- ACCOUNTS PROCESS ---
+    N --> O([Accounts Approves Invoice])
+    O --> P[[Invoice Posted to Accounts Ledger]]
+
+    %% --- PAYMENT ---
+    P --> Q((Payment Released))
+    Q --> R[/Vendor Receives Payment Notification/]
+
+    %% --- END ---
+    R --> S([End – Smooth Journey Completed])
+
 ```
 
