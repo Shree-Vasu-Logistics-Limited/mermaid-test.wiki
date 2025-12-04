@@ -10,6 +10,10 @@
 - [[Vendor App – FRD (Functional Requirement Document)]]
 - [[Vendor APP – Simple Flow]]
 
+## Supporting Docs
+- [[Vendor App – Notification Templates]]
+- [[Vendor App – Option Masters]]
+
 ---
 
 ## ERP Procurement
@@ -19,10 +23,6 @@
 - [[ERP Procurement – Simple Flow]]
 
 ---
-
-## Supporting Docs
-- [[Vendor App – Notification Templates]]
-- [[Vendor App – Option Masters]]
 
 ## ERP + Vendor App
 - [[End-to-End Scenarios (ERP + Vendor App)]]
