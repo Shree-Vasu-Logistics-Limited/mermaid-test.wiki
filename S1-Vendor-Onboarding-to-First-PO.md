@@ -1,3 +1,7 @@
+## S1 – Vendor Onboarding → First PO (Short Summary)
+New vendor registers, ERP verifies documents, vendor is activated, RFQ is sent, vendor quotes, L1 is selected, and the first PO is issued and accepted.
+
+
 ```mermaid
 flowchart TD
 
