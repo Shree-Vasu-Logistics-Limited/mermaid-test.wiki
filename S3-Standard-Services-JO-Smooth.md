@@ -1,5 +1,5 @@
 ## S3 – Standard Services JO (Smooth Journey)
-Service indent is approved, JO is created and sent to vendor, vendor completes work, submits proof, ERP verifies service completion, invoice is approved, and payment is released.
+Service indent is approved, RFQ is sent, vendor becomes L1, JO is generated and accepted, work is completed and verified, then invoice is approved and payment is released.
 
 ```mermaid
 flowchart TD
@@ -7,7 +7,7 @@ flowchart TD
     A([Service Indent Approved]) --> B[RFQ Sent to Service Vendors]
     B --> C[Vendor Submits Service Quote]
     C --> D[L1 Evaluation in ERP]
-    D --> E[Job Order (JO) Generated]
+    D --> E[Job Order Generated]
 
     E --> F[JO Sent to Vendor App]
     F --> G{JO Accepted by Vendor?}
