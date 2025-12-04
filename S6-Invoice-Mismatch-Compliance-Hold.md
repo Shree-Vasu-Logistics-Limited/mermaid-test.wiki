@@ -1,3 +1,9 @@
+
+## S6 – Service JO (Full-Risk Journey)
+
+A service indent is raised, vendor quotes have issues, JO is delayed or rejected, service quality problems arise, supporting documents are incorrect, and invoice/payment is delayed until corrections are completed.
+
+
 ```mermaid
 flowchart TD
 
