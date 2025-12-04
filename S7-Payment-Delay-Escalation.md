@@ -1,3 +1,6 @@
+## S7 - Payment Delay Escalation
+This scenario shows risks where goods are received with issues (shortage, damage, wrong item). GRN is blocked until corrections are made, and invoice submission is prevented until the GRN discrepancy is resolved.
+
 ```mermaid
 flowchart TD
 
