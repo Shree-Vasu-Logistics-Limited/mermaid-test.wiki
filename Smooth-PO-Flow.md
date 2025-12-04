@@ -1,33 +1,22 @@
 ```mermaid
+
 flowchart TD
 
-%% START
-A[Indent or Requirement Created] --> B[Procurement Reviews Requirement]
+    %% Smooth PO Flow – Standard Shapes
 
-%% RFQ PROCESS
-B --> C[RFQ Sent to Approved Vendors]
-C --> D[Vendor Submits Quote]
-D --> E[System Identifies L1 Vendor]
-
-%% APPROVAL
-E --> F[Procurement Approves L1 Quote]
-
-%% PO CREATION
-F --> G[ERP Generates Purchase Order]
-G --> H[PO Sent to Vendor App]
-
-%% VENDOR ACTION
-H --> I[Vendor Accepts PO]
-
-%% GRN
-I --> J[Goods Delivered]
-J --> K[GRN Created in ERP]
-
-%% INVOICE
-K --> L[Vendor Submits Invoice]
-L --> M[ERP Validates Invoice]
-
-%% PAYMENT
-M --> N[Finance Processes Payment]
-N --> O[Payment Completed]
+    A([Start: Indent Approved]) --> B[RFQ Sent to Approved Vendors]
+    B --> C[Vendor Submits Quote]
+    C --> D{System Identifies L1 Vendor?}
+    D -->|Yes| E[Procurement Reviews & Confirms L1]
+    
+    %% (Smooth path assumes L1 is accepted without changes)
+    E --> F[ERP Auto-Generates PO]
+    F --> G[PO Pushed to Vendor App]
+    G --> H[Vendor Accepts / Acknowledges PO]
+    H --> I[Goods / Service Delivered]
+    I --> J[GRN Done in ERP]
+    J --> K[Vendor Submits Invoice]
+    K --> L[Accounts Verifies & Approves Invoice]
+    L --> M[Payment Released to Vendor]
+    M --> N([End: PO Cycle Complete])
 ```
