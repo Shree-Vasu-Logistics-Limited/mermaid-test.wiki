@@ -1,6 +1,6 @@
 ## 📌 End-to-End Scenarios (ERP + Vendor App)
 
-- [Scenario Index](./End-to-End-Scenarios)
+
   - [S1 – Vendor Onboarding → First PO](./S1-Vendor-Onboarding-to-First-PO)
   - [S2 – Standard Goods PO (Smooth Journey)](./S2-Standard-Goods-PO-Smooth)
   - [S3 – Standard Services JO (Smooth Journey)](./S3-Standard-Services-JO-Smooth)
