@@ -1,49 +1,38 @@
-## S4 – Service JO (Full-Risk Journey)
-A service indent is raised, RFQ is issued, vendor responds late or incorrectly, JO goes through delays, work issues occur, invoice gets rejected once, and payment is finally completed after corrections.
+## S4 – RFQ + PO (Full-Risk Journey)
+
+Vendor may not respond, quotes may be invalid, approvals may fail, and PO acceptance may require clarifications.
 
 ```mermaid
 flowchart TD
 
     %% --- START ---
-    A([Service Indent Raised]) --> B[RFQ Sent to Service Vendors]
+    A([Indent Raised]) --> B[RFQ Sent to Vendors]
 
-    %% --- QUOTE PHASE RISKS ---
-    B --> C{Vendor Responds?}
-    C -->|No Response| D([RFQ Expired – Re-issue Required])
-    C -->|Responded| E[Vendor Submits Quote]
+    %% --- VENDOR RESPONSE RISKS ---
+    B --> C{Did Vendor Respond?}
+    C -->|No| D[RFQ Reminder / Re-Issue Needed]
+    D --> B
+    C -->|Yes| E[Vendor Submits Quote]
 
-    E --> F{Quote Valid?}
-    F -->|Invalid| G([Vendor Asked to Re-Submit Quote])
+    %% --- QUOTE VALIDATION RISKS ---
+    E --> F{Is Quote Valid?}
+    F -->|No| G[Invalid Rate/Tax/Scope → Clarification Needed]
     G --> E
-    F -->|Valid| H[L1 Evaluation in ERP]
+    F -->|Yes| H[L1 Auto-Identified]
 
-    %% --- JO GENERATION ---
-    H --> I[JO Generated in ERP]
-    I --> J[JO Sent to Vendor App]
+    %% --- APPROVAL RISKS ---
+    H --> I{Approval Clean?}
+    I -->|No| J[Manual Approval Required]
+    J --> K{Approved?}
+    K -->|No| L[RFQ Cancelled → Restart]
+    K -->|Yes| M[Proceed to PO]
+    I -->|Yes| M
 
-    %% --- JO ACCEPTANCE RISKS ---
-    J --> K{Vendor Accepts JO?}
-    K -->|Rejects| L([End – New Vendor Required])
-    K -->|Accepts| M[Vendor Starts Work]
+    %% --- PO STAGE RISKS ---
+    M --> N[PO Generated in ERP]
+    N --> O{PO Accepted by Vendor?}
+    O -->|No| P[Vendor Rejects / Needs Clarification]
+    P --> O
+    O -->|Yes| Q([END – PO Accepted])
 
-    %% --- WORK COMPLETION RISKS ---
-    M --> N{Work Completed Properly?}
-    N -->|No| O([Rework Requested])
-    O --> M
-    N -->|Yes| P[Vendor Uploads Work Proof]
-
-    %% --- VERIFICATION RISKS ---
-    P --> Q{Verification Passed?}
-    Q -->|Failed| R([Work Proof Rejected – Reupload Needed])
-    R --> P
-    Q -->|Passed| S[Vendor Submits Invoice]
-
-    %% --- INVOICE APPROVAL RISKS ---
-    S --> T{Invoice Correct?}
-    T -->|Incorrect| U([Invoice Rejected – Correction Required])
-    U --> S
-    T -->|Correct| V[Accounts Approves Invoice]
-
-    %% --- PAYMENT ---
-    V --> W([Payment Released])
 ```
