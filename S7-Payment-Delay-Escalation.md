@@ -1,36 +1,38 @@
-## S7 - Payment Delay Escalation
-This scenario shows risks where goods are received with issues (shortage, damage, wrong item). GRN is blocked until corrections are made, and invoice submission is prevented until the GRN discrepancy is resolved.
+## S7 – Payment Delay & Escalation
+
+Invoice is approved in ERP, but payment is delayed; system tracks delay, notifies vendor, and escalates to finance and management.
 
 ```mermaid
 flowchart TD
 
-%% --- START ---
-A([Goods Delivered]) --> B[Store Team Creates GRN]
+    %% --- START ---
+    A([Invoice Approved in ERP]) --> B[Payment Due Date Calculated]
+    B --> C[Waiting Till Due Date]
 
-%% --- GRN VALIDATION ---
-B --> C{GRN OK?}
-C -->|No| D([Discrepancy Found])
-D --> E{Issue Type?}
+    %% --- DUE DATE CHECK ---
+    C --> D{Payment processed}
+    D -->|Yes| E([Payment Released])
+    E --> F[Status Paid Shown in Vendor App]
+    F --> Z([End])
 
-E -->|Shortage| F([Shortage Recorded])
-E -->|Damage| G([Damage Recorded])
-E -->|Wrong Item| H([Wrong Item Reported])
+    D -->|No| G[Payment Not Released]
 
-F --> I([Vendor Notified])
-G --> I
-H --> I
+    %% --- INITIAL DELAY HANDLING ---
+    G --> H{Grace period exceeded}
+    H -->|No| I[Show In App: Payment In Process]
+    I --> Z
 
-%% --- RESOLUTION LOOP ---
-I --> J{Resolved?}
-J -->|No| I
-J -->|Yes| K([GRN Updated & Approved])
+    H -->|Yes| J[System Marks Payment As Delayed]
+    J --> K[Notification To Vendor About Delay]
+    K --> L{Vendor raises query in App}
+    L -->|No| M[Auto Reminder To Accounts Team]
+    M --> Z
 
-%% --- INVOICE SUBMISSION BLOCK ---
-C -->|Yes| L[Vendor Allowed to Submit Invoice]
-K --> L
-
-%% --- FINAL INVOICE FLOW ---
-L --> M[Vendor Submits Invoice]
-M --> N[Accounts Verifies Invoice]
-N --> O([Payment Released])
+    L -->|Yes| N[Ticket Created In ERP Support Queue]
+    N --> O[Accounts Team Updates Reason Or ETA]
+    O --> P{Payment released after follow up}
+    P -->|Yes| E
+    P -->|No| Q[Escalation Email To Finance Head And Management]
+    Q --> R[Manual Intervention And Priority Processing]
+    R --> P
 ```
