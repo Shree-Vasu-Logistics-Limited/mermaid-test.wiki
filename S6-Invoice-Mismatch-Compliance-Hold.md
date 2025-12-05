@@ -1,6 +1,6 @@
 ## S6 – Invoice Mismatch / Compliance Hold
 
-Vendor submits invoice, but mismatches or compliance gaps (GST, PAN, bank, rates, quantities) trigger verification holds before the invoice can be approved.
+Vendor submits invoice, but mismatches or compliance gaps trigger holds until corrected.
 
 ```mermaid
 flowchart TD
@@ -9,25 +9,24 @@ flowchart TD
     A([Vendor Submits Invoice in App]) --> B[Invoice Received in ERP]
 
     %% --- BASIC VALIDATION ---
-    B --> C{Invoice Data Valid?}
-    C -->|No| D[Invoice Rejected – Wrong Amount/Qty/Rate]
+    B --> C{Invoice Data Valid}
+    C -->|No| D[Invoice Rejected – Wrong Amount / Qty / Rate]
     D --> E([Vendor Revises & Resubmits Invoice])
     E --> B
 
     %% --- COMPLIANCE CHECKS ---
-    C -->|Yes| F{Any Compliance Issue? (PAN/GST/Bank/Others)}
+    C -->|Yes| F{Compliance Issue}
 
-    F -->|Yes| G[Invoice Put On Hold – Compliance Missing]
+    F -->|Yes| G[Invoice On Hold – Compliance Missing]
     G --> H[Vendor Notified in App]
-    H --> I([Vendor Updates Required Compliance Docs])
+    H --> I([Vendor Uploads Required Compliance Docs])
     I --> J[Compliance Re-Verification]
-    J --> K{Cleared?}
+    J --> K{Cleared}
     K -->|No| G
     K -->|Yes| L[Invoice Approved]
 
-    %% --- IF NO COMPLIANCE ISSUE ---
+    %% --- NO COMPLIANCE ISSUE ---
     F -->|No| L
 
-    L --> M([Payment Queue – Ready for Processing])
-
+    L --> M([Added to Payment Queue])
 ```
