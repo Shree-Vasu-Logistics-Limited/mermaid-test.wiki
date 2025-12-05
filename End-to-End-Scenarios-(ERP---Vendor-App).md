@@ -36,8 +36,7 @@ The following scenarios cover all major business cases for SVLL procurement:
   - [S6 – Invoice Mismatch / Compliance Hold](./S6-Invoice-Mismatch-Compliance-Hold)
   - [S7 – Payment Delay & Escalation](./S7-Payment-Delay-Escalation)
   - [S8 – Vendor Profile Change Mid-Cycle](./S8-Vendor-Profile-Change)
-  - [S9 – Ad-Hoc / Emergency Purchase](./S9-Adhoc-Emergency-Purchase)
-  - [S10 – System / App Failure Fallback](./S10-System-or-App-Failure)
+  
 
 Each scenario resides as its own page with a Mermaid flowchart, explaining both:
 
