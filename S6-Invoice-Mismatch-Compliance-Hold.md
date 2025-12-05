@@ -1,59 +1,33 @@
+## S6 – Invoice Mismatch / Compliance Hold
 
-## S6 – Service JO (Full-Risk Journey)
-
-A service indent is raised, vendor quotes have issues, JO is delayed or rejected, service quality problems arise, supporting documents are incorrect, and invoice/payment is delayed until corrections are completed.
-
+Vendor submits invoice, but mismatches or compliance gaps (GST, PAN, bank, rates, quantities) trigger verification holds before the invoice can be approved.
 
 ```mermaid
 flowchart TD
 
-%% --- START ---
-A([Service Indent Raised]) --> B[RFQ Sent to Service Vendors]
+    %% --- INVOICE SUBMISSION ---
+    A([Vendor Submits Invoice in App]) --> B[Invoice Received in ERP]
 
-%% --- QUOTE RISKS ---
-B --> C{Vendor Responds?}
-C -->|No| D([RFQ Expired - ReIssue Needed])
-D --> B
-C -->|Yes| E[Vendor Submits Quote]
+    %% --- BASIC VALIDATION ---
+    B --> C{Invoice Data Valid?}
+    C -->|No| D[Invoice Rejected – Wrong Amount/Qty/Rate]
+    D --> E([Vendor Revises & Resubmits Invoice])
+    E --> B
 
-E --> F{Quote Valid?}
-F -->|Invalid Quote| G([Vendor Must Revise Quote])
-G --> E
-F -->|Valid Quote| H[L1 Evaluation in ERP]
+    %% --- COMPLIANCE CHECKS ---
+    C -->|Yes| F{Any Compliance Issue? (PAN/GST/Bank/Others)}
 
-%% --- APPROVAL RISKS ---
-H --> I{Approved?}
-I -->|Not Approved| J([Indent Rework Needed])
-J --> H
-I -->|Approved| K[JO Generated in ERP]
+    F -->|Yes| G[Invoice Put On Hold – Compliance Missing]
+    G --> H[Vendor Notified in App]
+    H --> I([Vendor Updates Required Compliance Docs])
+    I --> J[Compliance Re-Verification]
+    J --> K{Cleared?}
+    K -->|No| G
+    K -->|Yes| L[Invoice Approved]
 
-%% --- JO ACCEPTANCE RISKS ---
-K --> L[JO Sent to Vendor App]
-L --> M{Vendor Accepts JO?}
-M -->|Rejects| N([End - New Vendor Needed])
-M -->|Clarification Needed| O([Procurement Clarifies])
-O --> L
-M -->|Accepts| P[Vendor Starts Work]
+    %% --- IF NO COMPLIANCE ISSUE ---
+    F -->|No| L
 
-%% --- SERVICE EXECUTION RISKS ---
-P --> Q{Service Completed?}
-Q -->|No| R([Rework Required])
-R --> P
-Q -->|Yes| S[Vendor Uploads Work Proof]
+    L --> M([Payment Queue – Ready for Processing])
 
-%% --- ERP VERIFICATION RISKS ---
-S --> T[Service Verification in ERP]
-T --> U{Verification OK?}
-U -->|No| V([Proof ReUpload Needed])
-V --> S
-U -->|Yes| W[Vendor Submits Invoice]
-
-%% --- INVOICE VERIFICATION RISKS ---
-W --> X{Invoice Correct?}
-X -->|No| Y([Invoice Rejected - Revise])
-Y --> W
-X -->|Yes| Z[Accounts Approves Invoice]
-
-%% --- PAYMENT ---
-Z --> AA([Payment Released])
 ```
